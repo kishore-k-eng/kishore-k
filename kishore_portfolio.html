@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kishore K | Developer Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: #0e1520;
+      --card: #111b2a;
+      --accent: #00e5ff;
+      --accent2: #7b61ff;
+      --text: #e8f0fe;
+      --muted: #7a8ba0;
+      --border: rgba(0,229,255,0.13);
+      --glow: 0 0 32px rgba(0,229,255,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      background: rgba(8,12,20,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.3rem;
+      color: var(--accent) !important;
+      letter-spacing: 2px;
+    }
+    .nav-link {
+      color: var(--muted) !important;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-link:hover { color: var(--accent) !important; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 0 4rem;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .orb1 { width: 500px; height: 500px; background: rgba(0,229,255,0.07); top: -100px; right: -100px; }
+    .orb2 { width: 350px; height: 350px; background: rgba(123,97,255,0.07); bottom: 0; left: -80px; }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 60%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-role {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin: 1.2rem 0 2rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-role span { color: var(--accent); }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-glow {
+      background: var(--accent);
+      color: #080c14;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 2px;
+      box-shadow: 0 0 24px rgba(0,229,255,0.35);
+      transition: box-shadow 0.3s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-glow:hover { box-shadow: 0 0 40px rgba(0,229,255,0.6); transform: translateY(-2px); color: #080c14; }
+    .btn-outline-glow {
+      background: transparent;
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline-glow:hover { background: rgba(0,229,255,0.08); transform: translateY(-2px); color: var(--accent); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 3rem;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; margin-top: 0.3rem; }
+
+    /* ─── SECTIONS ─── */
+    section { position: relative; z-index: 1; }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 3rem;
+    }
+    .section-title span { color: var(--accent); }
+    .section-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin-bottom: 3rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--surface); padding: 6rem 0; }
+    .about-img-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .about-avatar {
+      width: 260px; height: 260px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      box-shadow: var(--glow);
+      position: relative;
+      z-index: 1;
+    }
+    .about-avatar-border {
+      position: absolute;
+      inset: -8px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      opacity: 0.4;
+      z-index: 0;
+    }
+    .about-text { font-size: 1rem; color: var(--muted); line-height: 1.9; }
+    .about-text strong { color: var(--text); }
+
+    /* ─── SKILLS ─── */
+    #skills { padding: 6rem 0; }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,229,255,0.12);
+    }
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .skill-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+    .skill-bar-track {
+      height: 3px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── PROJECTS ─── */
+    #projects { background: var(--surface); padding: 6rem 0; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0,229,255,0.1);
+    }
+    .project-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(0,229,255,0.08);
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      line-height: 1;
+    }
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+    .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .project-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--accent);
+      display: inline-block;
+      margin: 0.2rem;
+    }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 1.25rem;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.8rem; color: var(--accent); }
+
+    /* ─── CONTACT ─── */
+    #contact { padding: 6rem 0; }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.3s, background 0.3s;
+      margin-bottom: 1rem;
+    }
+    .contact-item:hover {
+      border-color: var(--accent);
+      background: rgba(0,229,255,0.05);
+      color: var(--text);
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      border-radius: 4px;
+      background: rgba(0,229,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; }
+    .contact-value { font-family: 'Space Mono', monospace; font-size: 0.85rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    footer span { color: var(--accent); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ─── CURSOR DOT ─── */
+    .cursor-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s;
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 768px) {
+      .about-avatar { width: 180px; height: 180px; font-size: 4rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">KK<span style="color:var(--muted)">.</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list" style="color:var(--accent);font-size:1.5rem;"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <div class="hero-tag">&#x26A1; Available for Projects</div>
+        <h1 class="hero-name">KISHORE K</h1>
+        <p class="hero-role">Front-End <span>&</span> Back-End Developer</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-glow">View Projects</a>
+          <a href="#contact" class="btn-outline-glow">Get In Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Skills</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Featured Works</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 d-none d-lg-flex justify-content-end">
+        <div style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);line-height:2;border-left:1px solid var(--border);padding-left:1.5rem;">
+          <div style="color:var(--accent)">// tech stack</div>
+          <div><span style="color:var(--accent2)">const</span> skills = [</div>
+          <div>&nbsp;&nbsp;"HTML5", "CSS3",</div>
+          <div>&nbsp;&nbsp;"Bootstrap 5",</div>
+          <div>&nbsp;&nbsp;"JavaScript",</div>
+          <div>&nbsp;&nbsp;"Python", "C++"</div>
+          <div>];</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-4 text-center reveal">
+        <div class="about-img-wrap d-inline-block">
+          <div class="about-avatar">👨‍💻</div>
+          <div class="about-avatar-border"></div>
+        </div>
+      </div>
+      <div class="col-lg-8 reveal">
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="section-divider"></div>
+        <p class="about-text">
+          I am <strong>Kishore K</strong>, a passionate <strong>Front-End & Back-End Developer</strong> with experience in HTML5, CSS3, Bootstrap 5, JavaScript, Python, and C++.
+        </p>
+        <p class="about-text mt-3">
+          I love building <strong>beautiful, fast, and responsive websites</strong> that work perfectly across all devices. I enjoy learning new technologies and building creative web projects. With <strong>10+ projects</strong> and <strong>5+ skills</strong>, I'm always pushing my boundaries to deliver better digital experiences.
+        </p>
+        <div class="row mt-4 g-3">
+          <div class="col-sm-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-envelope" style="color:var(--accent)"></i>
+              <span style="font-size:0.82rem;color:var(--muted);">kishorekannan06062007@gmail.com</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-geo-alt" style="color:var(--accent)"></i>
+              <span style="font-size:0.82rem;color:var(--muted);">India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label">What I Know</div>
+      <h2 class="section-title">My <span>Skills</span></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4" id="skillsGrid">
+      <!-- JS fills -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label">What I've Built</div>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4" id="projectsGrid">
+      <!-- JS fills -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label">Let's Connect</div>
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row justify-content-center reveal">
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <p style="color:var(--muted);margin-bottom:2rem;line-height:1.8;">
+            I'm open to new opportunities, collaborations, or just a good tech conversation. Feel free to reach out!
+          </p>
+          <a href="mailto:kishorekannan06062007@gmail.com" class="contact-item">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <div class="contact-label">EMAIL</div>
+              <div class="contact-value">kishorekannan06062007@gmail.com</div>
+            </div>
+            <i class="bi bi-arrow-up-right ms-auto" style="color:var(--muted)"></i>
+          </a>
+          <a href="https://github.com/" target="_blank" class="contact-item">
+            <div class="contact-icon"><i class="bi bi-github"></i></div>
+            <div>
+              <div class="contact-label">GITHUB</div>
+              <div class="contact-value">github.com/kishore</div>
+            </div>
+            <i class="bi bi-arrow-up-right ms-auto" style="color:var(--muted)"></i>
+          </a>
+          <a href="https://linkedin.com/" target="_blank" class="contact-item">
+            <div class="contact-icon"><i class="bi bi-linkedin"></i></div>
+            <div>
+              <div class="contact-label">LINKEDIN</div>
+              <div class="contact-value">linkedin.com/in/kishore</div>
+            </div>
+            <i class="bi bi-arrow-up-right ms-auto" style="color:var(--muted)"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <p>Designed & Built by <span>Kishore K</span> &nbsp;·&nbsp; &copy; 2025</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ─── DATA ───
+const skills = [
+  { name: 'HTML5',       icon: '🌐', level: 90 },
+  { name: 'CSS3',        icon: '🎨', level: 85 },
+  { name: 'Bootstrap 5', icon: '⚡', level: 88 },
+  { name: 'JavaScript',  icon: '🟡', level: 78 },
+  { name: 'Python',      icon: '🐍', level: 72 },
+  { name: 'C++',         icon: '⚙️', level: 65 },
+];
+
+const projects = [
+  {
+    title: 'Portfolio Website',
+    desc: 'Responsive personal portfolio website using Bootstrap 5, showcasing projects, skills, and contact information with a clean and modern layout.',
+    tags: ['HTML5', 'Bootstrap 5', 'CSS3'],
+  },
+  {
+    title: 'E-Commerce UI',
+    desc: 'Modern shopping website interface with a fully responsive layout — product listings, cart interactions, and a polished checkout flow.',
+    tags: ['JavaScript', 'Bootstrap 5', 'CSS3'],
+  },
+  {
+    title: 'Dashboard Design',
+    desc: 'Interactive admin dashboard using Bootstrap components — data tables, charts, sidebar navigation, and real-time UI updates.',
+    tags: ['Bootstrap 5', 'JavaScript', 'CSS3'],
+  },
+];
+
+// ─── RENDER SKILLS ───
+const skillsGrid = document.getElementById('skillsGrid');
+skills.forEach(s => {
+  const col = document.createElement('div');
+  col.className = 'col-6 col-md-4 col-lg-2 reveal';
+  col.innerHTML = `
+    <div class="skill-card text-center" data-level="${s.level}">
+      <span class="skill-icon">${s.icon}</span>
+      <div class="skill-name">${s.name}</div>
+      <div class="skill-bar-track">
+        <div class="skill-bar-fill"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);margin-top:0.5rem;">${s.level}%</div>
+    </div>`;
+  skillsGrid.appendChild(col);
+});
+
+// ─── RENDER PROJECTS ───
+const projectsGrid = document.getElementById('projectsGrid');
+projects.forEach((p, i) => {
+  const col = document.createElement('div');
+  col.className = 'col-md-6 col-lg-4 reveal';
+  col.innerHTML = `
+    <div class="project-card">
+      <div class="project-num">0${i+1}</div>
+      <h3 class="project-title">${p.title}</h3>
+      <p class="project-desc">${p.desc}</p>
+      <div>${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}</div>
+      <a href="#" class="project-link">View Project <i class="bi bi-arrow-right"></i></a>
+    </div>`;
+  projectsGrid.appendChild(col);
+});
+
+// ─── INTERSECTION OBSERVER ───
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate skill bars when they become visible
+      const bars = e.target.querySelectorAll('.skill-bar-fill');
+      bars.forEach(bar => {
+        const card = bar.closest('[data-level]');
+        if (card) bar.style.width = card.dataset.level + '%';
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach(el => observer.observe(el));
+
+// ─── CURSOR ───
+const dot = document.getElementById('cursorDot');
+document.addEventListener('mousemove', e => {
+  dot.style.left = e.clientX + 'px';
+  dot.style.top  = e.clientY + 'px';
+});
+
+// ─── ACTIVE NAV ───
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+  });
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
